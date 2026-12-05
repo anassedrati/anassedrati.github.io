@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posters - Anass Sedrati</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        .profile-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        /* HEADER FLEX LAYOUT */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header-text-column {
+            text-align: center;
+            flex-grow: 1;
+        }
+        
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 6px;
+            object-fit: cover;
+            margin-left: 30px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #1a252f; margin-bottom: 5px; margin-top: 0; font-size: 2.2em; }
+        .subtitle { color: #4a5568; font-size: 1.15em; margin-top: 0; margin-bottom: 5px; }
+        .location-line { color: #7f8c8d; font-size: 0.95em; margin-top: 0; margin-bottom: 5px; }
+        .email-line { color: #333; font-size: 0.95em; margin-top: 0; margin-bottom: 12px; }
+        
+        .contact-info { margin-top: 10px; font-size: 0.95em; }
+        .contact-info a { color: #2980b9; text-decoration: none; margin: 0 8px; }
+        .contact-info a:hover { text-decoration: underline; }
+
+        /* NAVIGATION TABS STYLES - LEFT ALIGNED */
+        .nav-tabs {
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 12px;
+        }
+        .nav-tabs a {
+            text-decoration: none;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #4a5568;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .nav-tabs a:hover {
+            color: #2980b9;
+            background-color: #ebf8ff;
+        }
+        .nav-tabs a.active {
+            background-color: #2980b9;
+            color: #ffffff;
+        }
+
+        h2 {
+            color: #1a252f;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2980b9;
+            padding-bottom: 5px;
+        }
+
+        /* POSTER CARD STYLES */
+        .poster-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            background-color: #fcfcfc;
+        }
+
+        .poster-header {
+            margin-bottom: 15px;
+        }
+
+        .poster-title {
+            color: #1a252f;
+            font-size: 1.15em;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+
+        .poster-meta {
+            color: #4a5568;
+            font-size: 0.95em;
+            margin: 0 0 8px 0;
+        }
+
+        .poster-links {
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        .poster-links a {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .poster-links a:hover {
+            text-decoration: underline;
+        }
+
+        .poster-thumb {
+            width: 100%;
+            max-height: 450px;
+            object-fit: contain;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            cursor: zoom-in;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: block;
+        }
+
+        .poster-thumb:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .zoom-hint {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            text-align: center;
+            margin-top: 6px;
+            margin-bottom: 0;
+        }
+
+        /* LIGHTBOX ZOOM MODAL */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.9);
+            padding: 30px;
+            overflow: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 95%;
+            max-height: 92vh;
+            border-radius: 4px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+            cursor: zoom-in;
+            transition: max-width 0.2s ease, max-height 0.2s ease;
+        }
+
+        .lightbox img.zoomed {
+            max-width: none;
+            max-height: none;
+            width: 140%;
+            cursor: zoom-out;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 15px;
+            right: 25px;
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 1001;
+        }
+
+        .lightbox-close:hover {
+            color: #cbd5e0;
+        }
+
+        /* Mobile adjustment for small screens */
+        @media (max-width: 600px) {
+            .header-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                align-items: center;
+            }
+            .profile-pic {
+                margin-left: 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+    
+    <!-- MAIN HEADER SECTION -->
+    <div class="header-container">
+        <div class="header-text-column">
+            <h1>Anass Sedrati</h1>
+            <p class="subtitle">Digital Governance Researcher</p>
+            <p class="location-line">🌍 Stockholm, Sweden</p>
+            <div class="contact-info">
+                <a href="https://scholar.google.com/citations?user=K5ZQSTYAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                <a href="https://www.linkedin.com/in/anasssedrati/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://orcid.org/0000-0003-2763-572X" target="_blank" rel="noopener noreferrer">ORCID</a>
+            </div>
+            <p class="email-line"><b>Email:</b> anass@kth.se</p>
+        </div>
+        
+        <!-- SQUARE PROFILE IMAGE -->
+        <img src="Square_2026.jpg" alt="Anass Sedrati" class="profile-pic">
+    </div>
+
+    <!-- LEFT-ALIGNED NAVIGATION TABS -->
+    <nav class="nav-tabs">
+        <a href="index.html">About</a>
+        <a href="publications.html">Publications</a>
+        <a href="cv.html">CV</a>
+        <a href="posters.html" class="active">Posters</a>
+    </nav>
+
+    <!-- POSTERS CONTENT SECTION -->
+    <div class="bio-text">
+        <h2>Academic Posters</h2>
+
+        <!-- POSTER 1 (Duplicate this block for each new poster) -->
+        <div class="poster-item">
+            <div class="poster-header">
+                <p class="poster-title">Unconsented Sensing: A Sociotechnical Governance Framework for 6G ISAC</p>
+                <p class="poster-meta"><i>32nd International Conference on Telecommunications (ICT)</i> — 2026</p>
+                <p class="poster-links">
+                    <a href="posters/poster-2026-isac.pdf" target="_blank" rel="noopener noreferrer">Download Full PDF</a>
+                </p>
+            </div>
+            <img src="posters/poster-2026-isac.jpg" alt="Poster: Unconsented Sensing 6G ISAC" class="poster-thumb" onclick="openLightbox(this.src, this.alt)">
+            <p class="zoom-hint">Click the poster to zoom in</p>
+        </div>
+
+        <!-- POSTER 2 (Example) -->
+        <div class="poster-item">
+            <div class="poster-header">
+                <p class="poster-title">Your Second Poster Title Here</p>
+                <p class="poster-meta"><i>Conference or Workshop Name, Location</i> — 2025</p>
+                <p class="poster-links">
+                    <a href="posters/poster-2025-example.pdf" target="_blank" rel="noopener noreferrer">Download Full PDF</a>
+                </p>
+            </div>
+            <img src="posters/poster-2025-example.jpg" alt="Second Poster" class="poster-thumb" onclick="openLightbox(this.src, this.alt)">
+            <p class="zoom-hint">Click the poster to zoom in</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- FULL-SCREEN ZOOM LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event, true)">&times;</span>
+    <img id="lightbox-img" src="" alt="" onclick="toggleZoom(event)">
+</div>
+
+<script>
+    function openLightbox(src, alt) {
+        const lightbox = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        img.src = src;
+        img.alt = alt;
+        img.classList.remove('zoomed');
+        lightbox.classList.add('open');
+    }
+
+    function toggleZoom(event) {
+        event.stopPropagation();
+        event.target.classList.toggle('zoomed');
+    }
+
+    function closeLightbox(event, force = false) {
+        if (force || event.target.id === 'lightbox') {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+    });
+</script>
+
+</body>
+</html>
